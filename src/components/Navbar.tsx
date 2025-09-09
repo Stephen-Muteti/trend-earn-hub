@@ -52,12 +52,16 @@ const Navbar = () => {
 
           {/* Auth Buttons */}
           <div className="hidden md:flex items-center gap-2">
-            <Button variant="outline" size="sm">
-              Login
-            </Button>
-            <Button variant="gradient" size="sm">
-              Register
-            </Button>
+            <Link to="/login">
+              <Button variant="outline" size="sm">
+                Login
+              </Button>
+            </Link>
+            <Link to="/register">
+              <Button variant="gradient" size="sm">
+                Register
+              </Button>
+            </Link>
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -92,12 +96,16 @@ const Navbar = () => {
                 );
               })}
               <div className="flex gap-2 pt-4">
-                <Button variant="outline" className="flex-1">
-                  Login
-                </Button>
-                <Button variant="gradient" className="flex-1">
-                  Register
-                </Button>
+                <Link to="/login" className="flex-1">
+                  <Button variant="outline" className="w-full">
+                    Login
+                  </Button>
+                </Link>
+                <Link to="/register" className="flex-1">
+                  <Button variant="gradient" className="w-full">
+                    Register
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
