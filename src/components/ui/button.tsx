@@ -17,7 +17,7 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         gradient: "bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
         success: "bg-gradient-secondary text-secondary-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
-        premium: "bg-gradient-accent text-accent-foreground shadow-lg hover:shadow-glow-lg hover:scale-105 animate-pulse-glow",
+        premium: "bg-gradient-accent text-accent-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
       },
       size: {
         default: "h-12 px-6 py-3",
