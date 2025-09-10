@@ -117,11 +117,11 @@ const AdminTransactions = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
-        return <Badge className="bg-secondary/10 text-secondary border-secondary/20">🟢 Completed</Badge>;
+        return <Badge className="bg-secondary/10 text-secondary border-secondary/20">Completed</Badge>;
       case "pending":
-        return <Badge className="bg-yellow-500/10 text-yellow-600 border-yellow-500/20">🟡 Pending</Badge>;
+        return <Badge className="bg-yellow-500/10 text-yellow-600 border-yellow-500/20">Pending</Badge>;
       case "failed":
-        return <Badge className="bg-destructive/10 text-destructive border-destructive/20">🔴 Failed</Badge>;
+        return <Badge className="bg-destructive/10 text-destructive border-destructive/20">Failed</Badge>;
       default:
         return null;
     }
@@ -246,9 +246,9 @@ const AdminTransactions = () => {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Statuses</SelectItem>
-                <SelectItem value="completed">🟢 Completed</SelectItem>
-                <SelectItem value="pending">🟡 Pending</SelectItem>
-                <SelectItem value="failed">🔴 Failed</SelectItem>
+                <SelectItem value="completed">Completed</SelectItem>
+                <SelectItem value="pending">Pending</SelectItem>
+                <SelectItem value="failed">Failed</SelectItem>
               </SelectContent>
             </Select>
 
