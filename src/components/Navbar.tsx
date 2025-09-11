@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Wallet, Home, Crown, ShoppingBag, Info, Phone, Menu, X, TrendingUp } from "lucide-react";
+import { Trophy, Home, Crown, Brain, Info, Phone, Menu, X, TrendingUp } from "lucide-react";
 import { useState } from "react";
 
 const Navbar = () => {
@@ -9,9 +9,9 @@ const Navbar = () => {
 
   const navItems = [
     { name: "Home", path: "/", icon: Home },
+    { name: "Train AI", path: "/tasks", icon: Brain },
+    { name: "Rewards", path: "/rewards", icon: Trophy },
     { name: "Premium", path: "/premium", icon: Crown },
-    { name: "Shop", path: "/shop", icon: ShoppingBag },
-    { name: "Wallet", path: "/wallet", icon: Wallet },
     { name: "About", path: "/about", icon: Info },
     { name: "Contact", path: "/contact", icon: Phone },
   ];

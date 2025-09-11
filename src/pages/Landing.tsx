@@ -1,8 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { 
-  ArrowRight, Shield, Clock, DollarSign, Package, Users, 
-  CheckCircle, TrendingUp, Zap, Award, Star, ChevronRight 
+  ArrowRight, Shield, Clock, Brain, Coins, Users, 
+  CheckCircle, TrendingUp, Zap, Award, Star, ChevronRight, Trophy
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -20,10 +20,10 @@ const Landing = () => {
   };
 
   const features = [
-    { icon: Clock, title: "Fast Payouts", description: "Get your earnings within 24 hours" },
-    { icon: Shield, title: "Secure Wallet", description: "Bank-level security for your funds" },
-    { icon: DollarSign, title: "Simple Tasks", description: "Earn money with just a few clicks" },
-    { icon: Package, title: "Premium Packages", description: "Unlock higher earning potential" },
+    { icon: Coins, title: "Instant Token Rewards", description: "Earn TrendGrid Tokens immediately after completing tasks" },
+    { icon: Brain, title: "Help Improve AI", description: "Your input directly contributes to training advanced AI models" },
+    { icon: Trophy, title: "Simple Tasks", description: "Trivia & Click Progression games anyone can play" },
+    { icon: Shield, title: "Secure Platform", description: "Enterprise-grade security for your data and rewards" },
   ];
 
   const testimonials = [

@@ -19,7 +19,7 @@ const About = () => {
           <Card className="p-8 mb-8">
             <h2 className="text-2xl font-semibold mb-4">Our Mission</h2>
             <p className="text-muted-foreground mb-4">
-              TrendGrid is revolutionizing the way people earn money online. We believe that everyone should have access to simple, legitimate opportunities to supplement their income through easy tasks and activities.
+              We're building better AI through human input. Our community earns TrendGrid Tokens for completing micro-tasks that help train our models. We believe that everyone should have access to simple, legitimate opportunities to earn rewards while contributing to AI development.
             </p>
             <p className="text-muted-foreground">
               Founded in 2023, we've quickly grown to become one of the most trusted platforms in the online earning space, with thousands of satisfied users worldwide.
