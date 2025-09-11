@@ -61,7 +61,7 @@ const Contact = () => {
                   <Mail className="h-6 w-6 text-primary mt-1" />
                   <div>
                     <h3 className="font-semibold mb-1">Email Support</h3>
-                    <p className="text-muted-foreground">support@trendgrid.com</p>
+                    <p className="text-muted-foreground">support@trendgrid.io</p>
                     <p className="text-sm text-muted-foreground mt-1">We reply within 24 hours</p>
                   </div>
                 </div>
@@ -83,8 +83,9 @@ const Contact = () => {
                   <MapPin className="h-6 w-6 text-primary mt-1" />
                   <div>
                     <h3 className="font-semibold mb-1">Office Location</h3>
-                    <p className="text-muted-foreground">Westlands, Nairobi</p>
-                    <p className="text-sm text-muted-foreground mt-1">Kenya</p>
+                    <p className="text-muted-foreground">TrendGrid</p>
+                    <p className="text-muted-foreground">548 Market Street, Suite</p>
+                    <p className="text-sm text-muted-foreground mt-1">San Francisco, CA 94104 USA</p>
                   </div>
                 </div>
               </Card>
