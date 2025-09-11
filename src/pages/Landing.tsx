@@ -53,43 +53,45 @@ const Landing = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto animate-fade-in">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-rainbow bg-clip-text text-transparent">
-              Earn Easily with TrendGrid
+              Train the Future of AI with TrendGrid
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Complete simple tasks and earn real money instantly. Join thousands of users already earning!
+              Complete simple Train AI tasks and earn TrendGrid Tokens
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button 
-                size="xl" 
-                variant="success"
-                onClick={handleDepositClick}
-                className="gap-3"
-              >
-                <DollarSign className="h-6 w-6" />
-                Deposit Now
-              </Button>
-              <Button 
-                size="xl" 
-                variant="gradient"
-                onClick={handleDepositClick}
-                className="gap-3"
-              >
-                <ArrowRight className="h-6 w-6" />
-                Withdraw Funds
-              </Button>
+              <Link to="/tasks">
+                <Button 
+                  size="xl" 
+                  variant="gradient"
+                  className="gap-3"
+                >
+                  <Brain className="h-6 w-6" />
+                  Start Training AI
+                </Button>
+              </Link>
+              <Link to="/rewards">
+                <Button 
+                  size="xl" 
+                  variant="success"
+                  className="gap-3"
+                >
+                  <Trophy className="h-6 w-6" />
+                  View Rewards
+                </Button>
+              </Link>
             </div>
             <div className="mt-12 grid grid-cols-3 gap-4 max-w-2xl mx-auto">
               <div className="text-center">
                 <div className="text-3xl font-bold text-primary">10,000+</div>
-                <div className="text-sm text-muted-foreground">Active Users</div>
+                <div className="text-sm text-muted-foreground">AI Trainers</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-secondary">KES 1M+</div>
-                <div className="text-sm text-muted-foreground">Paid Out</div>
+                <div className="text-3xl font-bold text-secondary">1M+</div>
+                <div className="text-sm text-muted-foreground">Tasks Completed</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent">24hrs</div>
-                <div className="text-sm text-muted-foreground">Fast Payouts</div>
+                <div className="text-3xl font-bold text-accent">99.9%</div>
+                <div className="text-sm text-muted-foreground">Accuracy Rate</div>
               </div>
             </div>
           </div>
@@ -100,7 +102,7 @@ const Landing = () => {
       <section className="py-20 bg-gradient-radial">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            How to Start Earning
+            How to Start Earning Tokens
           </h2>
           <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
             <Card className="p-6 text-center hover:shadow-xl transition-all">
@@ -112,17 +114,17 @@ const Landing = () => {
             </Card>
             <Card className="p-6 text-center hover:shadow-xl transition-all">
               <div className="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <Zap className="h-8 w-8 text-secondary" />
+                <Brain className="h-8 w-8 text-secondary" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">2. Complete Tasks</h3>
-              <p className="text-muted-foreground">Simple clicks that earn you money</p>
+              <h3 className="text-xl font-semibold mb-2">2. Train AI</h3>
+              <p className="text-muted-foreground">Complete trivia & click progression tasks</p>
             </Card>
             <Card className="p-6 text-center hover:shadow-xl transition-all">
               <div className="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <DollarSign className="h-8 w-8 text-accent" />
+                <Coins className="h-8 w-8 text-accent" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">3. Get Paid</h3>
-              <p className="text-muted-foreground">Withdraw your earnings anytime</p>
+              <h3 className="text-xl font-semibold mb-2">3. Earn Tokens</h3>
+              <p className="text-muted-foreground">Get instant TGT rewards for every task</p>
             </Card>
           </div>
         </div>
