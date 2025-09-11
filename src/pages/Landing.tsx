@@ -32,11 +32,6 @@ const Landing = () => {
     { name: "Alice W.", rating: 5, text: "The premium packages are worth every penny!" },
   ];
 
-  const topEarners = [
-    { name: "David L.", earnings: "KES 15,430", badge: "Gold" },
-    { name: "Mary N.", earnings: "KES 12,890", badge: "Silver" },
-    { name: "Peter K.", earnings: "KES 10,250", badge: "Bronze" },
-  ];
 
   return (
     <Layout>
@@ -151,41 +146,6 @@ const Landing = () => {
         </div>
       </section>
 
-      {/* Top Earners */}
-      <section className="py-20 bg-gradient-radial">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-            Top Earners Today
-          </h2>
-          <div className="max-w-4xl mx-auto">
-            {topEarners.map((earner, index) => (
-              <Card key={index} className="p-4 mb-4 hover:shadow-lg transition-all">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-gradient-primary rounded-full flex items-center justify-center text-primary-foreground font-bold">
-                      #{index + 1}
-                    </div>
-                    <div>
-                      <div className="font-semibold">{earner.name}</div>
-                      <div className="text-sm text-muted-foreground">{earner.badge} Member</div>
-                    </div>
-                  </div>
-                  <div className="text-2xl font-bold text-secondary">{earner.earnings}</div>
-                </div>
-              </Card>
-            ))}
-            <div className="text-center mt-8">
-              <Link to="/premium">
-                <Button variant="premium" size="lg" className="gap-2">
-                  <Award className="h-5 w-5" />
-                  Join Premium to Earn More
-                  <ChevronRight className="h-5 w-5" />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* Testimonials */}
       <section className="py-20">

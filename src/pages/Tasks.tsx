@@ -6,14 +6,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
-import { Brain, MousePointer, Trophy, Zap, Target, Award, TrendingUp, Clock, CheckCircle, XCircle, Coins } from "lucide-react";
+import { Brain, Trophy, Award, TrendingUp, CheckCircle, Coins } from "lucide-react";
 
 const Tasks = () => {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"easy" | "medium" | "hard">("easy");
   const [selectedType, setSelectedType] = useState<"multiple" | "boolean">("multiple");
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
-  const [clickProgress, setClickProgress] = useState(0);
+  
   const [totalTokensEarned, setTotalTokensEarned] = useState(0);
   const [isQuizActive, setIsQuizActive] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<boolean[]>([]);
@@ -101,24 +101,6 @@ const Tasks = () => {
     }
   };
 
-  const handleClick = () => {
-    const newProgress = Math.min(clickProgress + 2, 100);
-    setClickProgress(newProgress);
-    
-    if (newProgress === 25 || newProgress === 50 || newProgress === 75 || newProgress === 100) {
-      const milestone = newProgress / 25;
-      const tokens = milestone * 10;
-      setTotalTokensEarned(totalTokensEarned + tokens);
-      toast({
-        title: "Milestone Reached!",
-        description: `You earned ${tokens} TGT`,
-      });
-    }
-    
-    if (newProgress === 100) {
-      setTimeout(() => setClickProgress(0), 1000);
-    }
-  };
 
   return (
     <Layout>
@@ -142,14 +124,10 @@ const Tasks = () => {
         </div>
 
         <Tabs defaultValue="trivia" className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-2">
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-1">
             <TabsTrigger value="trivia" className="flex items-center gap-2">
               <Brain className="h-4 w-4" />
               Trivia Game
-            </TabsTrigger>
-            <TabsTrigger value="click" className="flex items-center gap-2">
-              <MousePointer className="h-4 w-4" />
-              Click Progression
             </TabsTrigger>
           </TabsList>
 
@@ -268,75 +246,6 @@ const Tasks = () => {
                 </Button>
               </Card>
             )}
-          </TabsContent>
-
-          <TabsContent value="click" className="mt-6">
-            <Card className="max-w-2xl mx-auto p-8">
-              <div className="text-center mb-8">
-                <h3 className="text-2xl font-semibold mb-2">Click to Progress</h3>
-                <p className="text-muted-foreground">
-                  Reach milestones to earn TGT rewards
-                </p>
-              </div>
-
-              <div className="space-y-6">
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium">Progress</span>
-                    <span className="text-sm text-muted-foreground">{clickProgress}%</span>
-                  </div>
-                  <Progress value={clickProgress} className="h-4" />
-                  
-                  <div className="flex justify-between mt-2">
-                    {[25, 50, 75, 100].map((milestone) => (
-                      <div key={milestone} className="text-center">
-                        <div className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                          clickProgress >= milestone 
-                            ? "bg-primary text-primary-foreground" 
-                            : "bg-muted text-muted-foreground"
-                        }`}>
-                          {clickProgress >= milestone ? (
-                            <CheckCircle className="h-4 w-4" />
-                          ) : (
-                            <span className="text-xs">{milestone}%</span>
-                          )}
-                        </div>
-                        <div className="text-xs mt-1">
-                          <Coins className="h-3 w-3 inline mr-1" />
-                          {milestone / 10} TGT
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <Button
-                  className="w-full h-32 text-xl"
-                  variant="gradient"
-                  size="lg"
-                  onClick={handleClick}
-                  disabled={clickProgress === 100}
-                >
-                  <MousePointer className="h-8 w-8 mr-2" />
-                  Click to Progress
-                </Button>
-
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <div className="text-2xl font-bold text-primary">{Math.floor(clickProgress / 25)}</div>
-                    <div className="text-xs text-muted-foreground">Milestones</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-primary">1.5x</div>
-                    <div className="text-xs text-muted-foreground">Multiplier</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-primary">+10%</div>
-                    <div className="text-xs text-muted-foreground">Streak Bonus</div>
-                  </div>
-                </div>
-              </div>
-            </Card>
           </TabsContent>
         </Tabs>
       </div>
