@@ -9,15 +9,15 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow-md hover:bg-primary-glow hover:shadow-glow hover:scale-105",
+        default: "bg-primary text-primary-foreground shadow-md hover:bg-primary-glow hover:scale-105",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline: "border-2 border-primary bg-transparent text-primary shadow-sm hover:bg-primary hover:text-primary-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-md hover:bg-secondary-glow hover:shadow-glow hover:scale-105",
+        secondary: "bg-secondary text-secondary-foreground shadow-md hover:shadow-glow hover:scale-105",
         ghost: "hover:bg-accent/10 hover:text-accent",
         link: "text-primary underline-offset-4 hover:underline",
-        gradient: "bg-gradient-primary text-primary-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
-        success: "bg-gradient-secondary text-secondary-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
-        premium: "bg-gradient-accent text-accent-foreground shadow-lg hover:shadow-glow-lg hover:scale-105",
+        gradient: "bg-gradient-primary text-primary-foreground shadow-lg hover:scale-105",
+        success: "bg-gradient-secondary text-secondary-foreground shadow-lg hover:scale-105",
+        premium: "bg-gradient-accent text-accent-foreground shadow-lg hover:scale-105",
       },
       size: {
         default: "h-12 px-6 py-3",
