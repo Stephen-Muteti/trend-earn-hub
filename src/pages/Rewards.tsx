@@ -256,6 +256,7 @@ const Rewards = () => {
           </Card>
 
           {/* Leaderboard */}
+          {/*
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -318,6 +319,7 @@ const Rewards = () => {
               </div>
             </CardContent>
           </Card>
+          */}
         </div>
       </div>
     </Layout>
