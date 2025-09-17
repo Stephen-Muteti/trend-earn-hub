@@ -114,7 +114,7 @@ const Premium = () => {
 
                 <h3 className="text-2xl font-bold text-center mb-2">{pkg.name}</h3>
                 <div className="text-center mb-6">
-                  <span className="text-4xl font-bold">KES {pkg.price.toLocaleString()}</span>
+                  <span className="text-2xl">KES {pkg.price.toLocaleString()}</span>
                   <span className="text-muted-foreground">/month</span>
                 </div>
 
