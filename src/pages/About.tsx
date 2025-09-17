@@ -14,7 +14,7 @@ const About = () => {
     <Layout>
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-8 text-center">About TrendGrid</h1>
+          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">About TrendGrid</h1>
           
           <Card className="p-8 mb-8">
             <h2 className="text-2xl font-semibold mb-4">Our Mission</h2>
