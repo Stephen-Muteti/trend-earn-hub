@@ -148,7 +148,7 @@ const Tasks = () => {
                       </p>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-2 gap-3">
+                      <div className="grid grid-cols-3 gap-2">
                         {(["easy", "medium", "hard"] as const).map((diff) => (
                           <Button
                             key={diff}
