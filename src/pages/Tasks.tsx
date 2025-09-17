@@ -112,7 +112,7 @@ const Tasks = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Complete simple tasks to help improve AI models and earn TrendGrid Tokens (TGT)
           </p>
-          <div className="flex items-center justify-center gap-4 mt-6">
+          {/*<div className="flex items-center justify-center gap-4 mt-6">
             <Card className="px-6 py-3">
               <div className="flex items-center gap-2">
                 <Coins className="h-5 w-5 text-primary" />
@@ -120,7 +120,7 @@ const Tasks = () => {
                 <span className="text-muted-foreground">TGT Earned</span>
               </div>
             </Card>
-          </div>
+          </div>*/}
         </div>
 
         <Tabs defaultValue="trivia" className="w-full">
