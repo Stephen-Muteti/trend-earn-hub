@@ -154,7 +154,7 @@ const Tasks = () => {
                             key={diff}
                             variant={selectedDifficulty === diff ? "default" : "outline"}
                             onClick={() => setSelectedDifficulty(diff)}
-                            className={`capitalize h-12 ${
+                            className={`capitalize border h-12 ${
                               selectedDifficulty === diff ? "shadow-md" : ""
                             }`}
                           >
@@ -198,7 +198,7 @@ const Tasks = () => {
                         <Button
                           variant={selectedType === "multiple" ? "default" : "outline"}
                           onClick={() => setSelectedType("multiple")}
-                          className={`h-auto py-3 px-4 ${
+                          className={`h-auto border py-3 px-4 ${
                             selectedType === "multiple" ? "shadow-md" : ""
                           }`}
                         >
@@ -211,7 +211,7 @@ const Tasks = () => {
                         <Button
                           variant={selectedType === "boolean" ? "default" : "outline"}
                           onClick={() => setSelectedType("boolean")}
-                          className={`h-auto py-3 px-4 ${
+                          className={`h-auto border py-3 px-4 ${
                             selectedType === "boolean" ? "shadow-md" : ""
                           }`}
                         >
