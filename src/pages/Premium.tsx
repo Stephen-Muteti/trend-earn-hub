@@ -98,7 +98,7 @@ const Premium = () => {
             return (
               <Card 
                 key={pkg.name} 
-                className={`relative p-6 hover:shadow-2xl transition-all ${
+                className={`relative p-6 hover:shadow-1xl transition-all ${
                   pkg.popular ? 'border-primary shadow-glow' : ''
                 }`}
               >
