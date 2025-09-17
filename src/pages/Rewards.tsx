@@ -161,6 +161,7 @@ const Rewards = () => {
         </div>
 
         {/* Badges Section */}
+        {/*
         <Card className="mb-8">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -194,7 +195,7 @@ const Rewards = () => {
             </div>
           </CardContent>
         </Card>
-
+        */}
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Token History */}
           <Card>
