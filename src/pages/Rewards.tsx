@@ -25,52 +25,47 @@ const Rewards = () => {
 
   const [tokenHistory] = useState([
     {
-      id: 1,
-      task: "Geography Trivia - Hard",
-      baseReward: 50,
-      multiplier: 1.5,
-      streakBonus: 5,
-      total: 80,
+      id: "TK001",
+      category: "Geography",
+      type: "Multiple Choice",
+      difficulty: "Hard",
+      tokens: 80,
       date: "2024-01-20",
       time: "14:30"
     },
     {
-      id: 2,
-      task: "Science Quiz - Medium",
-      baseReward: 30,
-      multiplier: 1.5,
-      streakBonus: 3,
-      total: 48,
+      id: "TK002",
+      category: "Science",
+      type: "True/False",
+      difficulty: "Medium",
+      tokens: 48,
       date: "2024-01-20",
       time: "14:15"
     },
     {
-      id: 3,
-      task: "Click Progression",
-      baseReward: 40,
-      multiplier: 1.0,
-      streakBonus: 4,
-      total: 44,
+      id: "TK003",
+      category: "General Knowledge",
+      type: "Multiple Choice",
+      difficulty: "Easy",
+      tokens: 44,
       date: "2024-01-20",
       time: "13:45"
     },
     {
-      id: 4,
-      task: "History Trivia - Easy",
-      baseReward: 15,
-      multiplier: 1.0,
-      streakBonus: 1,
-      total: 16,
+      id: "TK004",
+      category: "History",
+      type: "True/False",
+      difficulty: "Easy",
+      tokens: 16,
       date: "2024-01-19",
       time: "18:20"
     },
     {
-      id: 5,
-      task: "Premium Subscription",
-      baseReward: 0,
-      multiplier: 0,
-      streakBonus: 0,
-      total: -99,
+      id: "TK005",
+      category: "Art",
+      type: "Multiple Choice",
+      difficulty: "Medium",
+      tokens: 35,
       date: "2024-01-19",
       time: "12:00"
     }
@@ -196,131 +191,69 @@ const Rewards = () => {
           </CardContent>
         </Card>
         */}
-        <div className="grid lg:grid-cols-1 gap-8">
-          {/* Token History */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Clock className="h-5 w-5" />
-                Token History
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Task</TableHead>
-                    <TableHead className="text-right">Tokens</TableHead>
-                    <TableHead className="text-right">Date</TableHead>
+        {/* Token History - Full Width */}
+        <Card className="w-full">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Clock className="h-5 w-5" />
+              Token History
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Task ID</TableHead>
+                  <TableHead>Category/Field</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Difficulty</TableHead>
+                  <TableHead className="text-right">Tokens</TableHead>
+                  <TableHead className="text-right">Date</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {tokenHistory.map((entry) => (
+                  <TableRow key={entry.id}>
+                    <TableCell className="font-medium">
+                      <Badge variant="outline">{entry.id}</Badge>
+                    </TableCell>
+                    <TableCell>
+                      <span className="font-medium">{entry.category}</span>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={entry.type === "Multiple Choice" ? "secondary" : "default"} className="whitespace-nowrap">
+                        {entry.type}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <Badge 
+                        variant="outline"
+                        className={
+                          entry.difficulty === "Easy" ? "border-green-500 text-green-600" :
+                          entry.difficulty === "Medium" ? "border-yellow-500 text-yellow-600" :
+                          "border-red-500 text-red-600"
+                        }
+                      >
+                        {entry.difficulty}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-1">
+                        <Coins className="h-4 w-4 text-primary" />
+                        <span className="font-bold text-primary">+{entry.tokens}</span>
+                      </div>
+                    </TableCell>
+                    <TableCell className="text-right text-muted-foreground">
+                      <div className="text-sm">{entry.date}</div>
+                      <div className="text-xs opacity-70">{entry.time}</div>
+                    </TableCell>
                   </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {tokenHistory.map((entry) => (
-                    <TableRow key={entry.id}>
-                      <TableCell>
-                        <div>
-                          <p className="font-medium">{entry.task}</p>
-                          {entry.multiplier > 0 && (
-                            <div className="flex gap-2 mt-1">
-                              <Badge variant="outline" className="text-xs">
-                                Base: {entry.baseReward}
-                              </Badge>
-                              {entry.multiplier > 1 && (
-                                <Badge variant="outline" className="text-xs">
-                                  x{entry.multiplier}
-                                </Badge>
-                              )}
-                              {entry.streakBonus > 0 && (
-                                <Badge variant="outline" className="text-xs">
-                                  +{entry.streakBonus}
-                                </Badge>
-                              )}
-                            </div>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <span className={`font-bold ${entry.total > 0 ? "text-secondary" : "text-destructive"}`}>
-                          {entry.total > 0 ? "+" : ""}{entry.total}
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-right text-muted-foreground text-sm">
-                        <div>{entry.date}</div>
-                        <div className="text-xs">{entry.time}</div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
 
-          {/* Leaderboard */}
-          {/*
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="h-5 w-5" />
-                Top Trainers
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="w-12">Rank</TableHead>
-                    <TableHead>Trainer</TableHead>
-                    <TableHead className="text-right">Tokens</TableHead>
-                    <TableHead className="text-right">Level</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {leaderboard.map((player) => (
-                    <TableRow 
-                      key={player.rank}
-                      className={player.isCurrentUser ? "bg-primary/5" : ""}
-                    >
-                      <TableCell>
-                        <div className="flex items-center justify-center">
-                          {player.rank <= 3 ? (
-                            <Trophy className={`h-5 w-5 ${
-                              player.rank === 1 ? "text-yellow-500" :
-                              player.rank === 2 ? "text-gray-400" :
-                              "text-orange-600"
-                            }`} />
-                          ) : (
-                            <span className="font-medium">#{player.rank}</span>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="font-medium">
-                          {player.name}
-                          {player.isCurrentUser && (
-                            <Badge className="ml-2" variant="secondary">You</Badge>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell className="text-right font-bold text-primary">
-                        {player.tokens.toLocaleString()}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <Badge variant="outline">Lvl {player.level}</Badge>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-              
-              <div className="mt-4 text-center">
-                <Button variant="outline" className="w-full">
-                  View Full Leaderboard
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-          */}
-        </div>
       </div>
     </Layout>
   );
