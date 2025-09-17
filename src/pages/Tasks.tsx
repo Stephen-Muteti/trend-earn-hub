@@ -127,7 +127,7 @@ const Tasks = () => {
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-1">
             <TabsTrigger value="trivia" className="flex items-center gap-2">
               <Brain className="h-4 w-4" />
-              Trivia Game
+              Trivia Questions
             </TabsTrigger>
           </TabsList>
 
