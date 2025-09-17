@@ -158,13 +158,15 @@ const Tasks = () => {
                               selectedDifficulty === diff ? "shadow-md" : ""
                             }`}
                           >
-                            <div className="flex flex-col items-center">
-                              <span className="flex items-center gap-2 mb-1">
+                            <div className="flex gap-2 flex-row items-center">
+                              <span className="flex items-center gap-2 mb">
+                                {/*
                                 <Trophy className={`h-4 w-4 ${
                                   diff === "easy" ? "text-green-500" :
                                   diff === "medium" ? "text-yellow-500" :
                                   "text-red-500"
                                 }`} />
+                                */}
                                 {diff}
                               </span>
                               <Badge variant="secondary" className="text-xs">
