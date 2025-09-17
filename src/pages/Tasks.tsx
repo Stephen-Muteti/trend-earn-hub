@@ -147,30 +147,34 @@ const Tasks = () => {
                         Higher difficulty = More tokens
                       </p>
                     </CardHeader>
-                    <CardContent className="space-y-3">
-                      {(["easy", "medium", "hard"] as const).map((diff) => (
-                        <Button
-                          key={diff}
-                          variant={selectedDifficulty === diff ? "default" : "outline"}
-                          onClick={() => setSelectedDifficulty(diff)}
-                          className={`w-full justify-between capitalize h-12 ${
-                            selectedDifficulty === diff ? "shadow-md" : ""
-                          }`}
-                        >
-                          <span className="flex items-center gap-2">
-                            <Trophy className={`h-4 w-4 ${
-                              diff === "easy" ? "text-green-500" :
-                              diff === "medium" ? "text-yellow-500" :
-                              "text-red-500"
-                            }`} />
-                            {diff}
-                          </span>
-                          <Badge variant="secondary" className="ml-auto">
-                            <Coins className="h-3 w-3 mr-1" />
-                            {tokenRewards[diff][selectedType]} TGT
-                          </Badge>
-                        </Button>
-                      ))}
+                    <CardContent>
+                      <div className="grid grid-cols-2 gap-3">
+                        {(["easy", "medium", "hard"] as const).map((diff) => (
+                          <Button
+                            key={diff}
+                            variant={selectedDifficulty === diff ? "default" : "outline"}
+                            onClick={() => setSelectedDifficulty(diff)}
+                            className={`capitalize h-12 ${
+                              selectedDifficulty === diff ? "shadow-md" : ""
+                            }`}
+                          >
+                            <div className="flex flex-col items-center">
+                              <span className="flex items-center gap-2 mb-1">
+                                <Trophy className={`h-4 w-4 ${
+                                  diff === "easy" ? "text-green-500" :
+                                  diff === "medium" ? "text-yellow-500" :
+                                  "text-red-500"
+                                }`} />
+                                {diff}
+                              </span>
+                              <Badge variant="secondary" className="text-xs">
+                                <Coins className="h-3 w-3 mr-1" />
+                                {tokenRewards[diff][selectedType]} TGT
+                              </Badge>
+                            </div>
+                          </Button>
+                        ))}
+                      </div>
                     </CardContent>
                   </Card>
 
@@ -185,33 +189,35 @@ const Tasks = () => {
                         Choose your preferred quiz style
                       </p>
                     </CardHeader>
-                    <CardContent className="space-y-3">
-                      <Button
-                        variant={selectedType === "multiple" ? "default" : "outline"}
-                        onClick={() => setSelectedType("multiple")}
-                        className={`w-full justify-start h-12 ${
-                          selectedType === "multiple" ? "shadow-md" : ""
-                        }`}
-                      >
-                        <CheckCircle className="h-4 w-4 mr-2" />
-                        <div className="text-left">
-                          <p className="font-medium">Multiple Choice</p>
-                          <p className="text-xs text-muted-foreground">4 answer options</p>
-                        </div>
-                      </Button>
-                      <Button
-                        variant={selectedType === "boolean" ? "default" : "outline"}
-                        onClick={() => setSelectedType("boolean")}
-                        className={`w-full justify-start h-12 ${
-                          selectedType === "boolean" ? "shadow-md" : ""
-                        }`}
-                      >
-                        <CheckCircle className="h-4 w-4 mr-2" />
-                        <div className="text-left">
-                          <p className="font-medium">True or False</p>
-                          <p className="text-xs text-muted-foreground">Quick binary choices</p>
-                        </div>
-                      </Button>
+                    <CardContent>
+                      <div className="grid grid-cols-2 gap-3">
+                        <Button
+                          variant={selectedType === "multiple" ? "default" : "outline"}
+                          onClick={() => setSelectedType("multiple")}
+                          className={`h-auto py-3 px-4 ${
+                            selectedType === "multiple" ? "shadow-md" : ""
+                          }`}
+                        >
+                          <div className="flex flex-col items-center">
+                            <CheckCircle className="h-4 w-4 mb-1" />
+                            <p className="font-medium text-sm">Multiple</p>
+                            <p className="text-xs text-muted-foreground">4 options</p>
+                          </div>
+                        </Button>
+                        <Button
+                          variant={selectedType === "boolean" ? "default" : "outline"}
+                          onClick={() => setSelectedType("boolean")}
+                          className={`h-auto py-3 px-4 ${
+                            selectedType === "boolean" ? "shadow-md" : ""
+                          }`}
+                        >
+                          <div className="flex flex-col items-center">
+                            <CheckCircle className="h-4 w-4 mb-1" />
+                            <p className="font-medium text-sm">True/False</p>
+                            <p className="text-xs text-muted-foreground">Binary</p>
+                          </div>
+                        </Button>
+                      </div>
                     </CardContent>
                   </Card>
                 </div>
@@ -249,35 +255,6 @@ const Tasks = () => {
                     </div>
                   </CardContent>
                 </Card>
-
-                {/* Category Cards - Optional Preview */}
-                <div className="grid md:grid-cols-3 gap-4">
-                  {["Geography", "Science", "History"].map((category, idx) => (
-                    <Card 
-                      key={category} 
-                      className="p-6 hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                      onClick={startTrivia}
-                    >
-                      <div className="flex items-start justify-between mb-4">
-                        <Badge variant="secondary">{category}</Badge>
-                        <Badge className="bg-primary/10 text-primary">
-                          <Coins className="h-3 w-3 mr-1" />
-                          {getTokenReward() * 5} TGT
-                        </Badge>
-                      </div>
-                      
-                      <h3 className="font-semibold text-lg mb-2">Sample Category</h3>
-                      <p className="text-sm text-muted-foreground mb-4">
-                        Test your knowledge in {category.toLowerCase()}
-                      </p>
-                      
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <Trophy className="h-4 w-4" />
-                        <span>5 Questions</span>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
               </div>
             ) : (
               <Card className="max-w-2xl mx-auto p-8">
