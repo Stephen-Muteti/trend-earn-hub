@@ -196,7 +196,7 @@ const Tasks = () => {
                         <Button
                           variant={selectedType === "multiple" ? "default" : "outline"}
                           onClick={() => setSelectedType("multiple")}
-                          className={`h-auto py-3 px-4 ${
+                          className={`h-auto border-1 py-3 px-4 ${
                             selectedType === "multiple" ? "shadow-md" : ""
                           }`}
                         >
@@ -209,7 +209,7 @@ const Tasks = () => {
                         <Button
                           variant={selectedType === "boolean" ? "default" : "outline"}
                           onClick={() => setSelectedType("boolean")}
-                          className={`h-auto py-3 px-4 ${
+                          className={`h-auto border-1 py-3 px-4 ${
                             selectedType === "boolean" ? "shadow-md" : ""
                           }`}
                         >
