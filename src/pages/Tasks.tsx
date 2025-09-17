@@ -200,10 +200,10 @@ const Tasks = () => {
                             selectedType === "multiple" ? "shadow-md" : ""
                           }`}
                         >
-                          <div className="flex flex-col items-center">
+                          <div className="flex flex-row gap-1 items-center">
                             <CheckCircle className="h-4 w-4 mb-1" />
-                            <p className="font-medium text-sm">Multiple</p>
-                            <p className="text-xs text-muted-foreground">4 options</p>
+                            <span className="font-medium text-sm">Multiple</span>
+                            <span className="text-xs text-muted-foreground">4 options</span>
                           </div>
                         </Button>
                         <Button
@@ -213,10 +213,10 @@ const Tasks = () => {
                             selectedType === "boolean" ? "shadow-md" : ""
                           }`}
                         >
-                          <div className="flex flex-col items-center">
+                          <div className="flex flex-row items-center">
                             <CheckCircle className="h-4 w-4 mb-1" />
-                            <p className="font-medium text-sm">True/False</p>
-                            <p className="text-xs text-muted-foreground">Binary</p>
+                            <span className="font-medium text-sm">True/False</span>
+                            <span className="text-xs text-muted-foreground">Binary</span>
                           </div>
                         </Button>
                       </div>
