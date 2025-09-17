@@ -129,7 +129,7 @@ const Premium = () => {
 
                 <Button
                   variant={pkg.popular ? "premium" : "gradient"}
-                  className="w-full"
+                  className="w-full rounded-xl"
                   size="lg"
                   onClick={() => handleBuyPackage(pkg.name, pkg.price)}
                 >
