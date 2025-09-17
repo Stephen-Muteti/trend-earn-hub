@@ -17,7 +17,7 @@ const Premium = () => {
       bgGradient: "from-blue-500/10 to-blue-600/10",
       features: [
         "5 daily tasks",
-        "X1 rewards",
+        "1X rewards",
         "Easy tasks",
         "1 payout per month",
         "Basic support"
@@ -32,7 +32,7 @@ const Premium = () => {
       bgGradient: "from-gray-400/10 to-gray-500/10",
       features: [
         "10 daily tasks",
-        "X1.2 rewards",
+        "1.2X rewards",
         "Medium tasks",
         "Weekly payouts",
         "Priority support"
@@ -47,7 +47,7 @@ const Premium = () => {
       bgGradient: "from-yellow-500/10 to-yellow-600/10",
       features: [
         "15 daily tasks",
-        "X1.5 rewards",
+        "1.5X rewards",
         "Hard tasks",
         "Daily payouts",
         "Exclusive support"
@@ -62,7 +62,7 @@ const Premium = () => {
       bgGradient: "from-purple-500/10 to-purple-600/10",
       features: [
         "25 daily tasks",
-        "X2 rewards",
+        "2X rewards",
         "Hard tasks",
         "Instant payouts",
         "Dedicated support"
