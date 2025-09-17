@@ -22,7 +22,7 @@ const Contact = () => {
     <Layout>
       <div className="container mx-auto px-4 py-8">
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">Contact Us</h1>
+          <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-8 text-center">Contact Us</h1>
           
           <div className="grid md:grid-cols-2 gap-8">
             <Card className="p-8">
