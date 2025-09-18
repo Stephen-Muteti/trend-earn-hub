@@ -15,11 +15,30 @@ interface QuestionResponse {
   type: 'multiple' | 'boolean';
 }
 
+interface QuestionBreakdown {
+  difficulty: string;
+  type: string;
+  correct: boolean;
+  diff_mult: number;
+  type_mult: number;
+  reward_for_question: number;
+}
+
+interface RewardData {
+  total_reward: number;
+  base_gain: number;
+  tier_multiplier: number;
+  correct_count: number;
+  total_questions: number;
+  question_breakdown: QuestionBreakdown[];
+}
+
 interface AnswerResponse {
   status: 'ok' | 'completed';
   tokens_earned?: number;
   correct_count?: number;
   total_questions?: number;
+  reward?: RewardData;
 }
 
 interface NewSessionResponse {
@@ -121,4 +140,11 @@ class TriviaAPI {
 }
 
 export const triviaAPI = new TriviaAPI();
-export type { PendingSessionResponse, QuestionResponse, AnswerResponse, NewSessionResponse };
+export type { 
+  PendingSessionResponse, 
+  QuestionResponse, 
+  AnswerResponse, 
+  NewSessionResponse,
+  RewardData,
+  QuestionBreakdown 
+};

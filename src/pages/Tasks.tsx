@@ -8,8 +8,9 @@ import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
 import { Brain, Trophy, Award, TrendingUp, CheckCircle, Coins, Loader2 } from "lucide-react";
 import { triviaAPI } from "@/lib/api";
-import type { QuestionResponse } from "@/lib/api";
+import type { QuestionResponse, RewardData } from "@/lib/api";
 import ResumeSessionModal from "@/components/ResumeSessionModal";
+import RewardBreakdownModal from "@/components/RewardBreakdownModal";
 
 const Tasks = () => {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"easy" | "medium" | "hard">("easy");
@@ -29,6 +30,10 @@ const Tasks = () => {
   const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  // Reward modal states
+  const [showRewardModal, setShowRewardModal] = useState(false);
+  const [rewardData, setRewardData] = useState<RewardData | null>(null);
 
   // Check for pending session on mount
   useEffect(() => {
@@ -154,10 +159,17 @@ const Tasks = () => {
         setIsQuizActive(false);
         setTotalTokensEarned(totalTokensEarned + (response.tokens_earned || 0));
         
-        toast({
-          title: "Quiz Complete!",
-          description: `You earned ${response.tokens_earned} TGT (${response.correct_count}/${response.total_questions} correct)`,
-        });
+        // Show reward breakdown modal
+        if (response.reward) {
+          setRewardData(response.reward);
+          setShowRewardModal(true);
+        } else {
+          // Fallback toast if no detailed reward data
+          toast({
+            title: "Quiz Complete!",
+            description: `You earned ${response.tokens_earned} TGT (${response.correct_count}/${response.total_questions} correct)`,
+          });
+        }
         
         // Reset session
         setSessionId(null);
@@ -182,6 +194,12 @@ const Tasks = () => {
     }
   };
 
+  const handleCloseRewardModal = () => {
+    setShowRewardModal(false);
+    setRewardData(null);
+    // Return to quiz home
+    setIsQuizActive(false);
+  };
 
   return (
     <Layout>
@@ -191,6 +209,13 @@ const Tasks = () => {
           onStartNew={handleStartNewQuiz}
         />
       )}
+      
+      {/* Reward Breakdown Modal */}
+      <RewardBreakdownModal
+        isOpen={showRewardModal}
+        onClose={handleCloseRewardModal}
+        rewardData={rewardData}
+      />
       
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-8">
