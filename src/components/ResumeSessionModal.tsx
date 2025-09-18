@@ -31,6 +31,7 @@ const ResumeSessionModal = ({ onResume, onStartNew }: ResumeSessionModalProps) =
             <Play className="mr-2 h-4 w-4" />
             Resume Session
           </Button>
+          {/*
           <Button
             onClick={onStartNew}
             variant="outline"
@@ -40,6 +41,7 @@ const ResumeSessionModal = ({ onResume, onStartNew }: ResumeSessionModalProps) =
             <RefreshCw className="mr-2 h-4 w-4" />
             Start New Quiz
           </Button>
+          */}
         </div>
       </Card>
     </div>
