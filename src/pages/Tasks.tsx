@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Layout from "@/components/Layout";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -6,52 +6,50 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { toast } from "@/hooks/use-toast";
-import { Brain, Trophy, Award, TrendingUp, CheckCircle, Coins } from "lucide-react";
+import { Brain, Trophy, Award, TrendingUp, CheckCircle, Coins, Loader2 } from "lucide-react";
+import { triviaAPI } from "@/lib/api";
+import type { QuestionResponse } from "@/lib/api";
+import ResumeSessionModal from "@/components/ResumeSessionModal";
 
 const Tasks = () => {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"easy" | "medium" | "hard">("easy");
   const [selectedType, setSelectedType] = useState<"multiple" | "boolean">("multiple");
-  const [currentQuestion, setCurrentQuestion] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState<string>("general");
+  const [currentQuestion, setCurrentQuestion] = useState<QuestionResponse | null>(null);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   
   const [totalTokensEarned, setTotalTokensEarned] = useState(0);
   const [isQuizActive, setIsQuizActive] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<boolean[]>([]);
+  const [questionNumber, setQuestionNumber] = useState(1);
+  
+  // Session management states
+  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [showResumeModal, setShowResumeModal] = useState(false);
+  const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  // Mock data for demonstration
-  const mockTrivia = {
-    questions: [
-      {
-        question: "What is the capital of France?",
-        answers: ["London", "Berlin", "Paris", "Madrid"],
-        correct: 2,
-        category: "Geography"
-      },
-      {
-        question: "Which planet is known as the Red Planet?",
-        answers: ["Venus", "Mars", "Jupiter", "Saturn"],
-        correct: 1,
-        category: "Science"
-      },
-      {
-        question: "What year did World War II end?",
-        answers: ["1943", "1944", "1945", "1946"],
-        correct: 2,
-        category: "History"
-      },
-      {
-        question: "Who painted the Mona Lisa?",
-        answers: ["Van Gogh", "Da Vinci", "Picasso", "Rembrandt"],
-        correct: 1,
-        category: "Art"
-      },
-      {
-        question: "What is the largest ocean on Earth?",
-        answers: ["Atlantic", "Indian", "Arctic", "Pacific"],
-        correct: 3,
-        category: "Geography"
+  // Check for pending session on mount
+  useEffect(() => {
+    checkForPendingSession();
+  }, []);
+
+  const checkForPendingSession = async () => {
+    try {
+      setIsLoading(true);
+      const response = await triviaAPI.checkPendingSession();
+      
+      if (response.pending && response.session_id) {
+        setPendingSessionId(response.session_id);
+        setShowResumeModal(true);
       }
-    ]
+    } catch (err) {
+      console.error('Error checking pending session:', err);
+      // Don't show error for pending check, just proceed normally
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const tokenRewards = {
@@ -67,43 +65,133 @@ const Tasks = () => {
     return Math.floor(base * multiplier * streakBonus);
   };
 
-  const startTrivia = () => {
-    setIsQuizActive(true);
-    setCurrentQuestion(0);
-    setQuizAnswers([]);
-    setSelectedAnswer(null);
-    toast({
-      title: "Quiz Started!",
-      description: `Complete 5 questions to earn ${getTokenReward() * 5} TGT`,
-    });
-  };
-
-  const submitAnswer = () => {
-    if (selectedAnswer === null) return;
+  const handleResumeSession = async () => {
+    if (!pendingSessionId) return;
     
-    const isCorrect = parseInt(selectedAnswer) === mockTrivia.questions[currentQuestion].correct;
-    setQuizAnswers([...quizAnswers, isCorrect]);
-    
-    if (currentQuestion < 4) {
-      setCurrentQuestion(currentQuestion + 1);
+    try {
+      setIsLoading(true);
+      setError(null);
+      setShowResumeModal(false);
+      
+      // Get the next unanswered question
+      const question = await triviaAPI.getNextQuestion(pendingSessionId);
+      
+      setSessionId(pendingSessionId);
+      setCurrentQuestion(question);
+      setIsQuizActive(true);
       setSelectedAnswer(null);
-    } else {
-      // Quiz complete
-      const correctCount = [...quizAnswers, isCorrect].filter(a => a).length;
-      const tokensEarned = getTokenReward() * correctCount;
-      setTotalTokensEarned(totalTokensEarned + tokensEarned);
-      setIsQuizActive(false);
       
       toast({
-        title: "Quiz Complete!",
-        description: `You earned ${tokensEarned} TGT (${correctCount}/5 correct)`,
+        title: "Session Resumed",
+        description: "Continue where you left off!",
       });
+    } catch (err) {
+      setError('Failed to resume session. Please try starting a new quiz.');
+      toast({
+        title: "Error",
+        description: "Failed to resume session",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleStartNewQuiz = async () => {
+    setShowResumeModal(false);
+    setPendingSessionId(null);
+    
+    try {
+      setIsLoading(true);
+      setError(null);
+      
+      // Start a new session with backend
+      const response = await triviaAPI.startNewSession({
+        category: selectedCategory,
+        difficulty: selectedDifficulty,
+        type: selectedType
+      });
+      
+      setSessionId(response.session_id);
+      setCurrentQuestion(response.question);
+      setIsQuizActive(true);
+      setQuizAnswers([]);
+      setSelectedAnswer(null);
+      setQuestionNumber(1);
+      
+      toast({
+        title: "Quiz Started!",
+        description: `Complete the quiz to earn TGT tokens`,
+      });
+    } catch (err) {
+      setError('Failed to start quiz. Please try again.');
+      toast({
+        title: "Error",
+        description: "Failed to start quiz",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const submitAnswer = async () => {
+    if (!selectedAnswer || !currentQuestion || !sessionId) return;
+    
+    try {
+      setIsLoading(true);
+      setError(null);
+      
+      // Submit answer to backend
+      const response = await triviaAPI.submitAnswer({
+        session_id: sessionId,
+        question_id: currentQuestion.question_id,
+        user_answer: selectedAnswer
+      });
+      
+      if (response.status === 'completed') {
+        // Quiz completed
+        setIsQuizActive(false);
+        setTotalTokensEarned(totalTokensEarned + (response.tokens_earned || 0));
+        
+        toast({
+          title: "Quiz Complete!",
+          description: `You earned ${response.tokens_earned} TGT (${response.correct_count}/${response.total_questions} correct)`,
+        });
+        
+        // Reset session
+        setSessionId(null);
+        setCurrentQuestion(null);
+        setQuestionNumber(1);
+      } else {
+        // Get next question
+        const nextQuestion = await triviaAPI.getNextQuestion(sessionId);
+        setCurrentQuestion(nextQuestion);
+        setSelectedAnswer(null);
+        setQuestionNumber(questionNumber + 1);
+      }
+    } catch (err) {
+      setError('Failed to submit answer. Please try again.');
+      toast({
+        title: "Error",
+        description: "Failed to submit answer",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 
 
   return (
     <Layout>
+      {showResumeModal && (
+        <ResumeSessionModal
+          onResume={handleResumeSession}
+          onStartNew={handleStartNewQuiz}
+        />
+      )}
+      
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-4">
@@ -250,55 +338,83 @@ const Tasks = () => {
                       <Button 
                         size="lg"
                         variant="gradient"
-                        onClick={startTrivia}
+                        onClick={handleStartNewQuiz}
                         className="shadow-lg hover:shadow-xl transition-all"
+                        disabled={isLoading}
                       >
-                        Start Quiz
-                        <Trophy className="ml-2 h-4 w-4" />
+                        {isLoading ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Starting...
+                          </>
+                        ) : (
+                          <>
+                            Start Quiz
+                            <Trophy className="ml-2 h-4 w-4" />
+                          </>
+                        )}
                       </Button>
                     </div>
                   </CardContent>
                 </Card>
               </div>
             ) : (
-              <Card className="max-w-2xl mx-auto p-8">
-                <div className="mb-6">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-medium">Question {currentQuestion + 1} of 5</span>
-                    <Badge variant="secondary">{mockTrivia.questions[currentQuestion].category}</Badge>
-                  </div>
-                  <Progress value={(currentQuestion + 1) * 20} className="h-2" />
-                </div>
+              <>
+                {currentQuestion && (
+                  <Card className="max-w-2xl mx-auto p-8">
+                    <div className="mb-6">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium">Question {questionNumber}</span>
+                        <Badge variant="secondary">{currentQuestion.category}</Badge>
+                      </div>
+                      <Progress value={questionNumber * 20} className="h-2" />
+                    </div>
 
-                <div className="text-center mb-8">
-                  <h3 className="text-2xl font-semibold mb-2">
-                    {mockTrivia.questions[currentQuestion].question}
-                  </h3>
-                </div>
+                    <div className="text-center mb-8">
+                      <h3 className="text-2xl font-semibold mb-2">
+                        {currentQuestion.question}
+                      </h3>
+                    </div>
 
-                <div className="grid grid-cols-2 gap-4 mb-6">
-                  {mockTrivia.questions[currentQuestion].answers.map((answer, idx) => (
+                    <div className={`grid ${currentQuestion.type === 'boolean' ? 'grid-cols-2' : 'grid-cols-2'} gap-4 mb-6`}>
+                      {currentQuestion.answers.map((answer, idx) => (
+                        <Button
+                          key={idx}
+                          variant={selectedAnswer === answer ? "default" : "outline"}
+                          className="h-auto py-4 px-6 text-left justify-start"
+                          onClick={() => setSelectedAnswer(answer)}
+                          disabled={isLoading}
+                        >
+                          {answer}
+                        </Button>
+                      ))}
+                    </div>
+
                     <Button
-                      key={idx}
-                      variant={selectedAnswer === idx.toString() ? "default" : "outline"}
-                      className="h-auto py-4 px-6 text-left justify-start"
-                      onClick={() => setSelectedAnswer(idx.toString())}
+                      className="w-full"
+                      variant="gradient"
+                      size="lg"
+                      onClick={submitAnswer}
+                      disabled={selectedAnswer === null || isLoading}
                     >
-                      {answer}
+                      {isLoading ? (
+                        <>
+                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                          Submitting...
+                        </>
+                      ) : (
+                        "Submit Answer"
+                      )}
                     </Button>
-                  ))}
-                </div>
 
-                <Button
-                  className="w-full"
-                  variant="gradient"
-                  size="lg"
-                  onClick={submitAnswer}
-                  disabled={selectedAnswer === null}
-                >
-                  {currentQuestion < 4 ? "Next Question" : "Complete Quiz"}
-                </Button>
-              </Card>
+                    {error && (
+                      <div className="mt-4 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive">
+                        {error}
+                      </div>
+                    )}
+                  </Card>
+                )}
+              </>
             )}
           </TabsContent>
         </Tabs>
