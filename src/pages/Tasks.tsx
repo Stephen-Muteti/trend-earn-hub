@@ -212,12 +212,14 @@ const Tasks = () => {
         </div>
 
         <Tabs defaultValue="trivia" className="w-full">
+          {/*
           <TabsList className="grid w-full max-w-md mx-auto grid-cols-1">
             <TabsTrigger value="trivia" className="flex items-center gap-2">
               <Brain className="h-4 w-4" />
               Trivia Questions
             </TabsTrigger>
           </TabsList>
+          */}
 
           <TabsContent value="trivia" className="mt-6">
             {!isQuizActive ? (
