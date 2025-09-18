@@ -25,7 +25,7 @@ const Tasks = () => {
   
   // Session management states
   const [sessionId, setSessionId] = useState<string | null>(null);
-  const [showResumeModal, setShowResumeModal] = useState(true);
+  const [showResumeModal, setShowResumeModal] = useState(false);
   const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
