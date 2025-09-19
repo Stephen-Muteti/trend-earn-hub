@@ -11,7 +11,7 @@ const Premium = () => {
   const packages = [
     {
       name: "Basic",
-      price: 999,
+      price: 10,
       icon: Zap,
       color: "text-blue-500",
       bgGradient: "from-blue-500/10 to-blue-600/10",
@@ -26,7 +26,7 @@ const Premium = () => {
     },
     {
       name: "Silver",
-      price: 2499,
+      price: 20,
       icon: Star,
       color: "text-gray-400",
       bgGradient: "from-gray-400/10 to-gray-500/10",
@@ -41,7 +41,7 @@ const Premium = () => {
     },
     {
       name: "Gold",
-      price: 4999,
+      price: 35,
       icon: Crown,
       color: "text-yellow-500",
       bgGradient: "from-yellow-500/10 to-yellow-600/10",
@@ -56,7 +56,7 @@ const Premium = () => {
     },
     {
       name: "Platinum",
-      price: 9999,
+      price: 50,
       icon: Diamond,
       color: "text-purple-500",
       bgGradient: "from-purple-500/10 to-purple-600/10",
@@ -74,7 +74,7 @@ const Premium = () => {
   const handleBuyPackage = (packageName: string, price: number) => {
     toast({
       title: `${packageName} Package Selected`,
-      description: `Proceed to pay KES ${price.toLocaleString()} to activate.`,
+      description: `Proceed to pay $ ${price.toLocaleString()} to activate.`,
     });
   };
 
@@ -112,8 +112,8 @@ const Premium = () => {
 
                 <h3 className="text-2xl font-bold text-center mb-2">{pkg.name}</h3>
                 <div className="text-center mb-6">
-                  <span className="text-2xl">KES {pkg.price.toLocaleString()}</span>
-                  <span className="text-muted-foreground">/month</span>
+                  <span className="text-2xl">$ {pkg.price.toLocaleString()}</span>
+                  <span className="text-muted-foreground"> for a lifetime</span>
                 </div>
 
                 <ul className="space-y-3 mb-6">
