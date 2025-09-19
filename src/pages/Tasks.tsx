@@ -363,7 +363,7 @@ const Tasks = () => {
                       </p>
                     </CardHeader>
                     <CardContent>
-                      <div className="space-y-2">
+                      <div className="space-y-2 grid grid-cols-2 gap-2">
                         {difficulties.map((diff) => {
                           const isLocked = isDifficultyLocked(diff.value);
                           return (
