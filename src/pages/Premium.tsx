@@ -94,7 +94,7 @@ const Premium = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {packages.map((pkg) => {
             const Icon = pkg.icon;
             return (
@@ -142,7 +142,7 @@ const Premium = () => {
           })}
         </div>
 
-        <Card className="mt-12 p-8 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20">
+        <Card className="mt-12 p-8 bg-gradient-to-r from-primary/5 to-secondary/5 border-primary/20 max-w-6xl mx-auto">
           <div className="text-center">
             <h2 className="text-2xl font-bold mb-4">Why Go Premium?</h2>
             <div className="grid md:grid-cols-3 gap-6 mt-8">
