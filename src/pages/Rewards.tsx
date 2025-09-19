@@ -196,7 +196,7 @@ const Rewards = () => {
         </Card>
         */}
         {/* Token History - Full Width */}
-        <Card className="w-full">
+        <Card className="w-full max-w-6xl mx-auto">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Clock className="h-5 w-5" />
