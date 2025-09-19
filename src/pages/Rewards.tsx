@@ -119,7 +119,9 @@ const Rewards = () => {
             </CardHeader>
             <CardContent>
               <div className="text-3xl font-bold text-secondary">{userStats.levelsCompleted}</div>
+              {/*
               <Progress value={65} className="h-1 mt-2" />
+              */}
               <p className="text-xs text-muted-foreground mt-1">7 to next level</p>
             </CardContent>
           </Card>
@@ -139,6 +141,7 @@ const Rewards = () => {
             </CardContent>
           </Card>
 
+          {/*
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
@@ -153,6 +156,7 @@ const Rewards = () => {
               <p className="text-xs text-muted-foreground mt-1">of {userStats.totalPlayers.toLocaleString()} trainers</p>
             </CardContent>
           </Card>
+          */}
         </div>
 
         {/* Badges Section */}
