@@ -3,10 +3,12 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Crown, Zap, Star, Diamond } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useNavigate } from "react-router-dom";
 import Layout from "@/components/Layout";
 
 const Premium = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const packages = [
     {
@@ -72,9 +74,11 @@ const Premium = () => {
   ];
 
   const handleBuyPackage = (packageName: string, price: number) => {
-    toast({
-      title: `${packageName} Package Selected`,
-      description: `Proceed to pay $ ${price.toLocaleString()} to activate.`,
+    navigate('/checkout', {
+      state: {
+        packageName,
+        packagePrice: price
+      }
     });
   };
 

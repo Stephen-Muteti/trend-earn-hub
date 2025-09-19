@@ -5,14 +5,29 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { Alert, AlertDescription } from "@/components/ui/alert";
 import { toast } from "@/hooks/use-toast";
-import { Brain, Trophy, Award, TrendingUp, CheckCircle, Coins, Loader2 } from "lucide-react";
+import { 
+  Brain, 
+  Trophy, 
+  Award, 
+  TrendingUp, 
+  CheckCircle, 
+  Coins, 
+  Loader2,
+  Lock,
+  AlertCircle,
+  Crown
+} from "lucide-react";
 import { triviaAPI } from "@/lib/api";
+import { userAPI, type UserAccess } from "@/lib/userApi";
 import type { QuestionResponse, RewardData } from "@/lib/api";
 import ResumeSessionModal from "@/components/ResumeSessionModal";
 import RewardBreakdownModal from "@/components/RewardBreakdownModal";
+import { useNavigate } from "react-router-dom";
 
 const Tasks = () => {
+  const navigate = useNavigate();
   const [selectedDifficulty, setSelectedDifficulty] = useState<"easy" | "medium" | "hard">("easy");
   const [selectedType, setSelectedType] = useState<"multiple" | "boolean">("multiple");
   const [selectedCategory, setSelectedCategory] = useState<string>("general");
@@ -34,11 +49,50 @@ const Tasks = () => {
   // Reward modal states
   const [showRewardModal, setShowRewardModal] = useState(false);
   const [rewardData, setRewardData] = useState<RewardData | null>(null);
+  
+  // User access state
+  const [userAccess, setUserAccess] = useState<UserAccess | null>(null);
+  const [loadingAccess, setLoadingAccess] = useState(true);
 
-  // Check for pending session on mount
+  // Configuration
+  const difficulties = [
+    { value: "easy", label: "Easy", tier: null, multiplier: "1.0x" },
+    { value: "medium", label: "Medium", tier: "Silver", multiplier: "1.5x" },
+    { value: "hard", label: "Hard", tier: "Gold", multiplier: "2.0x" }
+  ];
+  
+  const maxTasksPerTier: Record<string, number> = {
+    free: 3,
+    basic: 5,
+    silver: 10,
+    gold: 15,
+    platinum: 25
+  };
+
+  // Check for pending session and user access on mount
   useEffect(() => {
+    fetchUserAccess();
     checkForPendingSession();
   }, []);
+  
+  const fetchUserAccess = async () => {
+    setLoadingAccess(true);
+    try {
+      const access = await userAPI.getUserAccess();
+      setUserAccess(access);
+    } catch (error) {
+      console.error('Error fetching user access:', error);
+      setUserAccess({
+        subscription_level: 'free',
+        allowed_difficulties: ['easy'],
+        free_tasks: 3,
+        completed_tasks: 0,
+        max_tasks_per_day: 3
+      });
+    } finally {
+      setLoadingAccess(false);
+    }
+  };
 
   const checkForPendingSession = async () => {
     try {
@@ -51,7 +105,6 @@ const Tasks = () => {
       }
     } catch (err) {
       console.error('Error checking pending session:', err);
-      // Don't show error for pending check, just proceed normally
     } finally {
       setIsLoading(false);
     }
@@ -65,9 +118,25 @@ const Tasks = () => {
 
   const getTokenReward = () => {
     const base = tokenRewards[selectedDifficulty][selectedType];
-    const multiplier = 1; // Would be based on subscription tier
-    const streakBonus = 1.1; // 10% streak bonus for demo
+    const multiplier = 1;
+    const streakBonus = 1.1;
     return Math.floor(base * multiplier * streakBonus);
+  };
+  
+  const isDifficultyLocked = (difficulty: string): boolean => {
+    if (!userAccess) return difficulty !== 'easy';
+    return !userAccess.allowed_difficulties.includes(difficulty);
+  };
+  
+  const isTasksLimitReached = (): boolean => {
+    if (!userAccess) return false;
+    const maxTasks = maxTasksPerTier[userAccess.subscription_level] || 3;
+    return userAccess.completed_tasks >= maxTasks;
+  };
+  
+  const getRemainingFreeTasks = (): number => {
+    if (!userAccess) return 0;
+    return Math.max(0, userAccess.free_tasks - userAccess.completed_tasks);
   };
 
   const handleResumeSession = async () => {
@@ -78,7 +147,6 @@ const Tasks = () => {
       setError(null);
       setShowResumeModal(false);
       
-      // Get the next unanswered question
       const question = await triviaAPI.getNextQuestion(pendingSessionId);
       
       setSessionId(pendingSessionId);
@@ -103,6 +171,18 @@ const Tasks = () => {
   };
 
   const handleStartNewQuiz = async () => {
+    // Check daily limit
+    if (isTasksLimitReached()) {
+      toast({
+        title: "Daily Limit Reached",
+        description: userAccess?.subscription_level === 'platinum' 
+          ? "You've reached your daily task limit."
+          : "Upgrade to a higher tier to access more tasks today.",
+        variant: "destructive"
+      });
+      return;
+    }
+    
     setShowResumeModal(false);
     setPendingSessionId(null);
     
@@ -110,7 +190,6 @@ const Tasks = () => {
       setIsLoading(true);
       setError(null);
       
-      // Start a new session with backend
       const response = await triviaAPI.startNewSession({
         category: selectedCategory,
         difficulty: selectedDifficulty,
@@ -147,7 +226,6 @@ const Tasks = () => {
       setIsLoading(true);
       setError(null);
       
-      // Submit answer to backend
       const response = await triviaAPI.submitAnswer({
         session_id: sessionId,
         question_id: currentQuestion.question_id,
@@ -155,28 +233,24 @@ const Tasks = () => {
       });
       
       if (response.status === 'completed') {
-        // Quiz completed
         setIsQuizActive(false);
         setTotalTokensEarned(totalTokensEarned + (response.tokens_earned || 0));
         
-        // Show reward breakdown modal
         if (response.reward) {
           setRewardData(response.reward);
           setShowRewardModal(true);
         } else {
-          // Fallback toast if no detailed reward data
           toast({
             title: "Quiz Complete!",
             description: `You earned ${response.tokens_earned} TGT (${response.correct_count}/${response.total_questions} correct)`,
           });
         }
         
-        // Reset session
         setSessionId(null);
         setCurrentQuestion(null);
         setQuestionNumber(1);
+        fetchUserAccess(); // Refresh user access after completion
       } else {
-        // Get next question
         const nextQuestion = await triviaAPI.getNextQuestion(sessionId);
         setCurrentQuestion(nextQuestion);
         setSelectedAnswer(null);
@@ -197,7 +271,6 @@ const Tasks = () => {
   const handleCloseRewardModal = () => {
     setShowRewardModal(false);
     setRewardData(null);
-    // Return to quiz home
     setIsQuizActive(false);
   };
 
@@ -210,7 +283,6 @@ const Tasks = () => {
         />
       )}
       
-      {/* Reward Breakdown Modal */}
       <RewardBreakdownModal
         isOpen={showRewardModal}
         onClose={handleCloseRewardModal}
@@ -225,32 +297,60 @@ const Tasks = () => {
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Complete simple tasks to help improve AI models and earn TrendGrid Tokens (TGT)
           </p>
-          {/*<div className="flex items-center justify-center gap-4 mt-6">
-            <Card className="px-6 py-3">
-              <div className="flex items-center gap-2">
-                <Coins className="h-5 w-5 text-primary" />
-                <span className="text-2xl font-bold">{totalTokensEarned}</span>
-                <span className="text-muted-foreground">TGT Earned</span>
-              </div>
-            </Card>
-          </div>*/}
         </div>
 
         <Tabs defaultValue="trivia" className="w-full">
-          {/*
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-1">
-            <TabsTrigger value="trivia" className="flex items-center gap-2">
-              <Brain className="h-4 w-4" />
-              Trivia Questions
-            </TabsTrigger>
-          </TabsList>
-          */}
-
           <TabsContent value="trivia" className="mt-6">
             {!isQuizActive ? (
               <div className="max-w-6xl mx-auto">
-                {/* Quiz Configuration - Elegant Design */}
-                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                {/* Task Limit Warning */}
+                {userAccess && isTasksLimitReached() && (
+                  <Alert className="mb-6 border-destructive/20 bg-destructive/10">
+                    <AlertCircle className="h-4 w-4" />
+                    <AlertDescription>
+                      {userAccess.subscription_level === 'platinum' 
+                        ? "You've reached your daily task limit of 25 tasks."
+                        : (
+                          <div className="flex items-center justify-between">
+                            <span>Daily limit reached. Upgrade to access more tasks today.</span>
+                            <Button 
+                              variant="default" 
+                              size="sm"
+                              onClick={() => navigate('/premium')}
+                              className="ml-4"
+                            >
+                              Upgrade Now
+                            </Button>
+                          </div>
+                        )}
+                    </AlertDescription>
+                  </Alert>
+                )}
+                
+                {/* Free Tasks Counter */}
+                {userAccess && userAccess.subscription_level === 'free' && !isTasksLimitReached() && (
+                  <Card className="p-4 mb-6 border-primary/20 bg-primary/5">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm font-medium">Free Tasks Remaining</p>
+                        <p className="text-xs text-muted-foreground">Upgrade for unlimited access</p>
+                      </div>
+                      <div className="flex items-center gap-4">
+                        <div className="text-right">
+                          <p className="text-2xl font-bold text-primary">{getRemainingFreeTasks()}</p>
+                          <p className="text-xs text-muted-foreground">of {userAccess.free_tasks}</p>
+                        </div>
+                        <Progress 
+                          value={(userAccess.completed_tasks / userAccess.free_tasks) * 100} 
+                          className="w-24"
+                        />
+                      </div>
+                    </div>
+                  </Card>
+                )}
+                
+                {/* Quiz Configuration */}
+                <div className={`grid md:grid-cols-2 gap-6 mb-8 ${isTasksLimitReached() ? 'opacity-50' : ''}`}>
                   {/* Difficulty Selection */}
                   <Card className="hover:shadow-lg transition-all duration-300">
                     <CardHeader className="pb-3">
@@ -263,36 +363,38 @@ const Tasks = () => {
                       </p>
                     </CardHeader>
                     <CardContent>
-                      <div className="grid grid-cols-3 gap-2">
-                        {(["easy", "medium", "hard"] as const).map((diff) => (
-                          <Button
-                            key={diff}
-                            variant={selectedDifficulty === diff ? "default" : "outline"}
-                            onClick={() => setSelectedDifficulty(diff)}
-                            className={`capitalize border h-12 ${
-                              selectedDifficulty === diff ? "shadow-md" : ""
-                            }`}
-                          >
-                            <div className="flex gap-2 flex-row items-center">
-                              
-                              <span className="flex items-center gap-2 mb">                                
-                                {/*<Trophy className={`h-4 w-4 ${
-                                  diff === "easy" ? "text-green-500" :
-                                  diff === "medium" ? "text-yellow-500" :
-                                  "text-red-500"
-                                }`} />
-                                */}
-                                {diff}
-                              </span>
-                              {/*
-                              <Badge variant="secondary" className="text-xs">
-                                <Coins className="h-3 w-3 mr-1" />
-                                {tokenRewards[diff][selectedType]} TGT
+                      <div className="space-y-2">
+                        {difficulties.map((diff) => {
+                          const isLocked = isDifficultyLocked(diff.value);
+                          return (
+                            <Button
+                              key={diff.value}
+                              variant={selectedDifficulty === diff.value ? "default" : "outline"}
+                              onClick={() => !isLocked && setSelectedDifficulty(diff.value as "easy" | "medium" | "hard")}
+                              className={`w-full justify-between h-auto py-3 px-4 ${isLocked ? 'opacity-60 cursor-not-allowed' : ''}`}
+                              disabled={isLocked || isTasksLimitReached()}
+                            >
+                              <div className="flex items-center">
+                                {isLocked ? (
+                                  <Lock className="h-5 w-5 mr-3" />
+                                ) : (
+                                  <Trophy className="h-5 w-5 mr-3" />
+                                )}
+                                <div className="text-left">
+                                  <span className="capitalize block">{diff.label}</span>
+                                  {diff.tier && isLocked && (
+                                    <span className="text-xs text-muted-foreground">
+                                      {diff.tier}+ required
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              <Badge variant={isLocked ? "secondary" : "outline"} className="ml-2">
+                                {diff.multiplier}
                               </Badge>
-                              */}
-                            </div>
-                          </Button>
-                        ))}
+                            </Button>
+                          );
+                        })}
                       </div>
                     </CardContent>
                   </Card>
@@ -316,9 +418,10 @@ const Tasks = () => {
                           className={`h-auto border py-3 px-4 ${
                             selectedType === "multiple" ? "shadow-md" : ""
                           }`}
+                          disabled={isTasksLimitReached()}
                         >
-                          <div className="flex flex-row gap-2 items-center">
-                            <CheckCircle className="h-4 w-4" />
+                          <div className="flex flex-col items-center">
+                            <CheckCircle className="h-4 w-4 mb-1" />
                             <span className="font-medium text-sm">Multiple</span>
                             <span className="text-xs text-muted-foreground">4 options</span>
                           </div>
@@ -329,9 +432,10 @@ const Tasks = () => {
                           className={`h-auto border py-3 px-4 ${
                             selectedType === "boolean" ? "shadow-md" : ""
                           }`}
+                          disabled={isTasksLimitReached()}
                         >
-                          <div className="flex flex-row gap-2 items-center">
-                            <CheckCircle className="h-4 w-4" />
+                          <div className="flex flex-col items-center">
+                            <CheckCircle className="h-4 w-4 mb-1" />
                             <span className="font-medium text-sm">True/False</span>
                             <span className="text-xs text-muted-foreground">Binary</span>
                           </div>
@@ -367,12 +471,17 @@ const Tasks = () => {
                         variant="gradient"
                         onClick={handleStartNewQuiz}
                         className="shadow-lg hover:shadow-xl transition-all"
-                        disabled={isLoading}
+                        disabled={isLoading || isTasksLimitReached()}
                       >
                         {isLoading ? (
                           <>
                             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                             Starting...
+                          </>
+                        ) : isTasksLimitReached() ? (
+                          <>
+                            <Lock className="mr-2 h-4 w-4" />
+                            Daily Limit Reached
                           </>
                         ) : (
                           <>
