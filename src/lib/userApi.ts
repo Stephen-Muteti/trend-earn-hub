@@ -55,11 +55,13 @@ class UserAPI {
 
   async getCurrencyConversion(amount: number, packageName: string): Promise<CurrencyConversion> {
     try {
-      const response = await fetch(`${API_BASE_URL}/api/payment/convert`, {
-        method: 'GET',
-        headers: this.getAuthHeaders(),
-        body: JSON.stringify({ amount, package_name: packageName })
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/api/payment/convert?amount=${amount}&package_name=${encodeURIComponent(packageName)}`,
+        {
+          method: 'GET',
+          headers: this.getAuthHeaders(), // optional if you need auth headers
+        }
+      );
       
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
