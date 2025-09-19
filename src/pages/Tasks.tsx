@@ -371,7 +371,7 @@ const Tasks = () => {
                               key={diff.value}
                               variant={selectedDifficulty === diff.value ? "default" : "outline"}
                               onClick={() => !isLocked && setSelectedDifficulty(diff.value as "easy" | "medium" | "hard")}
-                              className={`w-full justify-between h-auto py-3 px-4 ${isLocked ? 'opacity-60 cursor-not-allowed' : ''}`}
+                              className={`w-full justify-between border h-auto py-3 px-4 ${isLocked ? 'opacity-60 cursor-not-allowed' : ''}`}
                               disabled={isLocked || isTasksLimitReached()}
                             >
                               <div className="flex items-center">
