@@ -33,7 +33,7 @@ const Premium = () => {
       features: [
         "10 daily tasks",
         "1.2X rewards",
-        "Medium tasks",
+        "Easy and Medium tasks",
         "Weekly payouts",
         "Priority support"
       ],
@@ -48,7 +48,7 @@ const Premium = () => {
       features: [
         "15 daily tasks",
         "1.5X rewards",
-        "Hard tasks",
+        "Easy, Medium and Hard tasks",
         "Daily payouts",
         "Exclusive support"
       ],
@@ -63,7 +63,7 @@ const Premium = () => {
       features: [
         "25 daily tasks",
         "2X rewards",
-        "Hard tasks",
+        "Easy, Medium and Hard tasks",
         "Instant payouts",
         "Dedicated support"
       ],
@@ -113,7 +113,7 @@ const Premium = () => {
                 <h3 className="text-2xl font-bold text-center mb-2">{pkg.name}</h3>
                 <div className="text-center mb-6">
                   <span className="text-2xl font-semibold">${pkg.price.toLocaleString()}</span>
-                  <span className="text-muted-foreground"> for a lifetime</span>
+                  <span className="text-muted-foreground">/month</span>
                 </div>
 
                 <ul className="space-y-3 mb-6">
