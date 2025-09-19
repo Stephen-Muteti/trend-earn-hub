@@ -1,6 +1,20 @@
 // User access and subscription API functions
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
+export interface User {
+  id: number;
+  full_name: string;
+  email: string;
+  phone: string;
+  country: string;
+  subscription_level: string;
+}
+
+export interface LoginResponse {
+  user: User;
+  token: string;
+}
+
 export interface UserAccess {
   subscription_level: string;
   allowed_difficulties: string[];
@@ -59,7 +73,7 @@ class UserAPI {
         `${API_BASE_URL}/api/payment/convert?amount=${amount}&package_name=${encodeURIComponent(packageName)}`,
         {
           method: 'GET',
-          headers: this.getAuthHeaders(), // optional if you need auth headers
+          headers: this.getAuthHeaders(),
         }
       );
       
@@ -81,6 +95,45 @@ class UserAPI {
         payment_method: 'M-Pesa'
       };
     }
+  }
+
+  async login(email: string, password: string): Promise<LoginResponse> {
+    try {
+      const response = await fetch(`${API_BASE_URL}/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || `HTTP error! status: ${response.status}`);
+      }
+
+      const data = await response.json();
+      
+      // Store token and user data
+      if (data.token) {
+        localStorage.setItem('authToken', data.token);
+        if (data.user) {
+          localStorage.setItem('user', JSON.stringify(data.user));
+        }
+      }
+      
+      return data;
+    } catch (error) {
+      console.error('Login error:', error);
+      throw error;
+    }
+  }
+
+  logout(): void {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
+    sessionStorage.removeItem('authToken');
+    sessionStorage.removeItem('user');
   }
 }
 

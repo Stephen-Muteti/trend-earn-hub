@@ -3,6 +3,8 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { RequireAuth } from "@/components/RequireAuth";
 import Landing from "./pages/Landing";
 import Wallet from "./pages/Wallet";
 import Tasks from "./pages/Tasks";
@@ -29,27 +31,74 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-          <Route path="/wallet" element={<Wallet />} />
-          <Route path="/tasks" element={<Tasks />} />
-          <Route path="/rewards" element={<Rewards />} />
-          <Route path="/premium" element={<Premium />} />
-          <Route path="/checkout" element={<Checkout />} />
-          <Route path="/shop" element={<Shop />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          {/* Admin Routes */}
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/marketers" element={<AdminMarketers />} />
-          <Route path="/admin/transactions" element={<AdminTransactions />} />
-          <Route path="/admin/configurations" element={<AdminConfigurations />} />
-          <Route path="/admin/announcements" element={<AdminAnnouncements />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AuthProvider>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<Landing />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/shop" element={<Shop />} />
+            
+            {/* Protected Routes - Require Authentication */}
+            <Route path="/wallet" element={
+              <RequireAuth>
+                <Wallet />
+              </RequireAuth>
+            } />
+            <Route path="/tasks" element={
+              <RequireAuth>
+                <Tasks />
+              </RequireAuth>
+            } />
+            <Route path="/rewards" element={
+              <RequireAuth>
+                <Rewards />
+              </RequireAuth>
+            } />
+            <Route path="/premium" element={
+              <RequireAuth>
+                <Premium />
+              </RequireAuth>
+            } />
+            <Route path="/checkout" element={
+              <RequireAuth>
+                <Checkout />
+              </RequireAuth>
+            } />
+            
+            {/* Admin Routes - Require Admin Role */}
+            <Route path="/admin" element={
+              <RequireAuth requiredRole="admin">
+                <AdminDashboard />
+              </RequireAuth>
+            } />
+            <Route path="/admin/marketers" element={
+              <RequireAuth requiredRole="admin">
+                <AdminMarketers />
+              </RequireAuth>
+            } />
+            <Route path="/admin/transactions" element={
+              <RequireAuth requiredRole="admin">
+                <AdminTransactions />
+              </RequireAuth>
+            } />
+            <Route path="/admin/configurations" element={
+              <RequireAuth requiredRole="admin">
+                <AdminConfigurations />
+              </RequireAuth>
+            } />
+            <Route path="/admin/announcements" element={
+              <RequireAuth requiredRole="admin">
+                <AdminAnnouncements />
+              </RequireAuth>
+            } />
+            
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

@@ -1,24 +1,65 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Lock, TrendingUp } from "lucide-react";
+import { Mail, Lock, TrendingUp, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { userAPI } from "@/lib/userApi";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Login = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { login, user } = useAuth();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const from = location.state?.from?.pathname || "/";
+
+  // Redirect if already logged in
+  useEffect(() => {
+    if (user) {
+      navigate(from, { replace: true });
+    }
+  }, [user, navigate, from]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Backend logic will be added manually
-    toast({
-      title: "Login form submitted",
-      description: "Backend integration pending",
-    });
+    setIsLoading(true);
+
+    try {
+      // Store remember me preference
+      localStorage.setItem('rememberMe', rememberMe.toString());
+
+      // Call login API
+      const response = await userAPI.login(email, password);
+      
+      if (response.token && response.user) {
+        // Update auth context
+        login(response.user, response.token);
+        
+        toast({
+          title: "Welcome back!",
+          description: `Logged in as ${response.user.full_name}`,
+        });
+
+        // Redirect to previous page or home
+        navigate(from, { replace: true });
+      }
+    } catch (error: any) {
+      toast({
+        title: "Login failed",
+        description: error.message || "Invalid email or password",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -71,15 +112,33 @@ const Login = () => {
             </div>
             <div className="flex items-center justify-between">
               <label className="flex items-center space-x-2">
-                <input type="checkbox" className="rounded border-input" />
+                <input 
+                  type="checkbox" 
+                  className="rounded border-input"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                />
                 <span className="text-sm text-muted-foreground">Remember me</span>
               </label>
               <Link to="#" className="text-sm text-primary hover:underline">
                 Forgot password?
               </Link>
             </div>
-            <Button type="submit" variant="gradient" className="w-full" size="lg">
-              Login to Account
+            <Button 
+              type="submit" 
+              variant="gradient" 
+              className="w-full" 
+              size="lg"
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  Logging in...
+                </>
+              ) : (
+                'Login to Account'
+              )}
             </Button>
           </form>
         </CardContent>
