@@ -56,7 +56,7 @@ class UserAPI {
   async getCurrencyConversion(amount: number, packageName: string): Promise<CurrencyConversion> {
     try {
       const response = await fetch(`${API_BASE_URL}/api/payment/convert`, {
-        method: 'POST',
+        method: 'GET',
         headers: this.getAuthHeaders(),
         body: JSON.stringify({ amount, package_name: packageName })
       });
