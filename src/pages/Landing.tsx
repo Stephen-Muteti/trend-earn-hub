@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { 
   ArrowRight, Shield, Clock, Brain, Coins, Users, 
-  CheckCircle, TrendingUp, Zap, Award, Star, ChevronRight, Trophy
+  CheckCircle, TrendingUp, Zap, Award, Star, ChevronRight, Trophy, Building2
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useToast } from "@/hooks/use-toast";
@@ -20,9 +20,9 @@ const Landing = () => {
   };
 
   const features = [
-    { icon: Coins, title: "Instant Token Rewards", description: "Earn TrendGrid Tokens immediately after completing tasks" },
-    { icon: Brain, title: "Help Improve AI", description: "Your input directly contributes to training advanced AI models" },
-    { icon: Trophy, title: "Simple Tasks", description: "Trivia & Click Progression games anyone can play" },
+    { icon: Coins, title: "Instant Token Rewards", description: "Earn TrendGrid Tokens immediately after completing AI training tasks" },
+    { icon: Brain, title: "Train Enterprise AI", description: "Help Fortune 500 companies improve their AI models" },
+    { icon: Building2, title: "Trusted by Industry Leaders", description: "We work with top tech companies to enhance AI accuracy" },
     { icon: Shield, title: "Secure Platform", description: "Enterprise-grade security for your data and rewards" },
   ];
 
@@ -48,10 +48,10 @@ const Landing = () => {
         <div className="container mx-auto px-4 relative z-10">
           <div className="text-center max-w-4xl mx-auto animate-fade-in">
             <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-rainbow bg-clip-text text-transparent">
-              Train the Future of AI with TrendGrid
+              Power Enterprise AI with Your Intelligence
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-8">
-              Complete simple Train AI tasks and earn TrendGrid Tokens
+              Train AI models for leading companies and earn TrendGrid Tokens
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/tasks">
@@ -77,16 +77,16 @@ const Landing = () => {
             </div>
             <div className="mt-12 grid grid-cols-3 gap-4 max-w-2xl mx-auto">
               <div className="text-center">
-                <div className="text-3xl font-bold text-primary">10,000+</div>
-                <div className="text-sm text-muted-foreground">AI Trainers</div>
+                <div className="text-3xl font-bold text-primary">50+</div>
+                <div className="text-sm text-muted-foreground">Enterprise Partners</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-secondary">1M+</div>
-                <div className="text-sm text-muted-foreground">Tasks Completed</div>
+                <div className="text-3xl font-bold text-secondary">10M+</div>
+                <div className="text-sm text-muted-foreground">AI Models Trained</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-accent">99.9%</div>
-                <div className="text-sm text-muted-foreground">Accuracy Rate</div>
+                <div className="text-3xl font-bold text-accent">$1M+</div>
+                <div className="text-sm text-muted-foreground">Rewards Paid</div>
               </div>
             </div>
           </div>

@@ -96,7 +96,7 @@ class TriviaAPI {
     }
   }
 
-  async getNextQuestion(sessionId: string): Promise<QuestionResponse> {
+  async getNextQuestion(sessionId: string): Promise<any> {
     try {
       const response = await fetch(`${API_BASE_URL}/api/trivia/next`, {
         method: 'POST',
@@ -108,7 +108,9 @@ class TriviaAPI {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
       
-      return await response.json();
+      const data = await response.json();
+      // Check if we have the full question object or just the nested question
+      return data.question || data;
     } catch (error) {
       console.error('Error getting next question:', error);
       throw error;

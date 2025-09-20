@@ -1,18 +1,24 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Mail, Lock, User, Phone, TrendingUp } from "lucide-react";
+import { Mail, Lock, User, Phone, TrendingUp, Globe } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { CountrySelector, Country } from "@/components/CountrySelector";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Register = () => {
   const { toast } = useToast();
+  const navigate = useNavigate();
+  const { login } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
     phone: "",
+    country: "",
     password: "",
     confirmPassword: "",
   });
@@ -24,9 +30,13 @@ const Register = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleCountryChange = (country: Country) => {
+    setFormData(prev => ({ ...prev, country: country.name }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Backend logic will be added manually
+    
     if (formData.password !== formData.confirmPassword) {
       toast({
         title: "Passwords don't match",
@@ -35,10 +45,60 @@ const Register = () => {
       });
       return;
     }
-    toast({
-      title: "Registration form submitted",
-      description: "Backend integration pending",
-    });
+
+    if (!formData.country) {
+      toast({
+        title: "Country required",
+        description: "Please select your country",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsLoading(true);
+
+    try {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/auth/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          full_name: formData.fullName,
+          email: formData.email,
+          phone: formData.phone,
+          country: formData.country,
+          password: formData.password,
+          confirm_password: formData.confirmPassword,
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Registration failed');
+      }
+
+      // Store token and user data
+      if (data.token && data.user) {
+        login(data.user, data.token);
+        
+        toast({
+          title: "Registration successful!",
+          description: "Welcome to TrendGrid!",
+        });
+        
+        navigate('/tasks');
+      }
+    } catch (error: any) {
+      toast({
+        title: "Registration failed",
+        description: error.message || "Please try again",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -108,6 +168,14 @@ const Register = () => {
               </div>
             </div>
             <div className="space-y-2">
+              <Label htmlFor="country">Country</Label>
+              <CountrySelector
+                value={formData.country}
+                onChange={handleCountryChange}
+                placeholder="Select your country"
+              />
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -148,8 +216,14 @@ const Register = () => {
                 </Link>
               </span>
             </div>
-            <Button type="submit" variant="gradient" className="w-full" size="lg">
-              Create Account
+            <Button 
+              type="submit" 
+              variant="gradient" 
+              className="w-full" 
+              size="lg"
+              disabled={isLoading}
+            >
+              {isLoading ? "Creating account..." : "Create Account"}
             </Button>
           </form>
         </CardContent>

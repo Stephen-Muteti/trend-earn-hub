@@ -147,12 +147,27 @@ const Tasks = () => {
       setError(null);
       setShowResumeModal(false);
       
-      const question = await triviaAPI.getNextQuestion(pendingSessionId);
+      const response = await triviaAPI.getNextQuestion(pendingSessionId);
+      
+      // Handle the full question format from /api/trivia/next
+      const formattedQuestion = {
+        question_id: response.id || response.question_id,
+        question: response.question,
+        answers: response.answers,
+        category: response.category,
+        difficulty: response.difficulty,
+        type: response.type
+      };
       
       setSessionId(pendingSessionId);
-      setCurrentQuestion(question);
+      setCurrentQuestion(formattedQuestion);
       setIsQuizActive(true);
       setSelectedAnswer(null);
+      
+      // Set question number based on position if available
+      if (response.position !== undefined) {
+        setQuestionNumber(response.position + 1);
+      }
       
       toast({
         title: "Session Resumed",
